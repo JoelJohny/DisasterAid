@@ -15,19 +15,16 @@ app.get('/api/health', (req, res) => {
 
 // Import routes
 const skillsRoutes = require('./routes/skillsRoutes');
+const authRoutes = require('./routes/authRoutes');
+const reportsRoutes = require('./routes/reportsRoutes');
 
 // Use routes
 app.use('/api/skills', skillsRoutes);
-
-// Add more routes here as you create them:
-// const reportsRoutes = require('./routes/reportsRoutes');
-// app.use('/api/reports', reportsRoutes);
-//
-// const usersRoutes = require('./routes/usersRoutes');
-// app.use('/api/users', usersRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/reports', reportsRoutes);
 
 // 404 handler for undefined routes
-app.use('*', (req, res) => {
+app.use((req, res) => {
     res.status(404).json({ error: 'Route not found' });
 });
 
